@@ -1,0 +1,6 @@
+{
+  "name": "The Last-Minute Life Saver",
+  "description": "An agentic productivity app that helps procrastinators survive deadlines by automatically generating optimized execution plans, interactive checklist subtasks, calendar events, and proactive agent check-ins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
