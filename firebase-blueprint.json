@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User preferences and settings profile",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "User's full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's contact email address"
+        },
+        "preferences": {
+          "type": "object",
+          "description": "Custom system customization parameters"
+        }
+      },
+      "required": ["name", "email", "preferences"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A procrastinated crisis or scheduled task to be rescued",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the owner user"
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title"
+        },
+        "rawInput": {
+          "type": "string",
+          "description": "The messy description input by the user"
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Calculated or entered completion deadline"
+        },
+        "priorityScore": {
+          "type": "number",
+          "description": "The dynamic urgency priority score (0-100)"
+        },
+        "priorityFactors": {
+          "type": "object",
+          "description": "Scores for urgency, importance, and effort"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "completed"],
+          "description": "Current resolution status of the task"
+        },
+        "aiGenerated": {
+          "type": "boolean",
+          "description": "Whether the task was derived via Gemini AI"
+        },
+        "aiReasoning": {
+          "type": "string",
+          "description": "Gemini-generated coaching/planning explanation"
+        },
+        "subtasks": {
+          "type": "array",
+          "description": "Chronological list of milestones"
+        },
+        "progressLog": {
+          "type": "array",
+          "description": "Audit steps showing updates"
+        }
+      },
+      "required": ["userId", "title", "status"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Scheduled time block reserved for task rescue",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the owner user"
+        },
+        "taskId": {
+          "type": "string",
+          "description": "Reference to the parent task ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the scheduled focus block"
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start timestamp"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End timestamp"
+        },
+        "source": {
+          "type": "string",
+          "description": "Creation source (e.g., app_generated)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Booking status of the focus block"
+        }
+      },
+      "required": ["userId", "taskId", "title", "startTime", "endTime"]
+    },
+    "AgentLog": {
+      "title": "AgentLog",
+      "description": "Live calculation or warning triggered by the recovery agent",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the owner user"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["user_request", "scheduled_checkin"],
+          "description": "What triggered this check-in"
+        },
+        "inputContext": {
+          "type": "object",
+          "description": "Inputs provided to the decision engine"
+        },
+        "aiResponse": {
+          "type": "object",
+          "description": "Raw decision outputs from Gemini"
+        },
+        "reasoningSummary": {
+          "type": "string",
+          "description": "Human-readable summary of the agent's logic"
+        },
+        "actionsTaken": {
+          "type": "array",
+          "description": "Actions executed during check-in"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this log was recorded"
+        }
+      },
+      "required": ["userId", "triggerType", "timestamp", "reasoningSummary"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles containing preferences"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Crises and tasks logged by the user"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Time slots and focus blocks mapped to tasks"
+    },
+    "/agentLogs/{logId}": {
+      "schema": "AgentLog",
+      "description": "Live activity and decision logs from the proactive agent"
+    }
+  }
+}

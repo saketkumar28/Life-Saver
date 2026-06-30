@@ -3,8 +3,8 @@ import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
-import { db } from './src/lib/firebase.js';
 import { 
+  db,
   collection, 
   doc, 
   getDoc, 
@@ -17,7 +17,7 @@ import {
   orderBy, 
   limit, 
   deleteDoc 
-} from 'firebase/firestore';
+} from './src/lib/firebase.js';
 
 const app = express();
 const PORT = 3000;
